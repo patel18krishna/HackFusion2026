@@ -8,11 +8,7 @@ Teams of Business Analytics and Cyber Security students investigate a fictional 
 
 | Folder | Contents |
 |---|---|
-| `event-details/` | Student platform brief (format, rules, flow) |
-| `challenges/` | Cyber task sheet and the participant data packs (`cyber/`, `analytics/`) |
 | `code/` | Event web platform: student site, admin console, hint desk, penalties |
-| `certificates/` | Certificate content |
-| `marketing/` | Participant briefing deck, poster, registration header |
 
 ## Not included
 
