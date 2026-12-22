@@ -1,0 +1,84 @@
+/* Blocky (voxel style) look for the whole lab: square corners, chunky bevels, stepped motion. Original art, not Minecraft assets. */
+:root{--bk:#000;--hi:rgba(255,255,255,.10);--lo:rgba(0,0,0,.5);--mono:"Lucida Console",Consolas,"Courier New",monospace}
+*,*::before,*::after{border-radius:0!important}
+body{background-color:#0B0912!important;background-image:
+  linear-gradient(45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%),
+  linear-gradient(45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%)!important;
+  background-size:32px 32px!important;background-position:0 0,16px 16px!important}
+body.has-strip{padding-bottom:96px}
+h1,h2,h3,button,.btn,.nav a,nav a,th,.brand,.chip,.pill,.tag{font-family:var(--mono)}
+h1,h2{text-shadow:3px 3px 0 #000!important;letter-spacing:0}
+h1{font-size:1.7rem}
+.panel,.ledger,.board,.item,.tot,.empty,.rail,.login form,.modal .box,.hint,.jp-box{
+  border:3px solid var(--bk)!important;
+  box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo),4px 4px 0 #000!important}
+button,.btn{border:3px solid var(--bk)!important;background:#3A3158!important;color:#fff;font-weight:700;text-shadow:2px 2px 0 #000;
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.28),inset -3px -3px 0 rgba(0,0,0,.45)!important;transition:none!important}
+button:hover,.btn:hover{background:#4A4070!important;border-color:var(--bk)!important;outline:2px solid #fff;outline-offset:-5px}
+button:active,.btn:active{box-shadow:inset 3px 3px 0 rgba(0,0,0,.45),inset -3px -3px 0 rgba(255,255,255,.2)!important}
+button.primary,.btn.primary{background:#4FA028!important;color:#fff;box-shadow:inset 3px 3px 0 #8FE05A,inset -3px -3px 0 #2B6314!important}
+button.primary:hover{background:#5BB531!important}
+button.danger{background:#B3262F!important;box-shadow:inset 3px 3px 0 #FF8089,inset -3px -3px 0 #6B1218!important}
+button.ghost,button.quiet{background:#241C38!important}
+button:disabled{opacity:.5}
+input,select,textarea,input[type=text],input[type=number]{border:3px solid #000!important;background:#0A0712!important;box-shadow:inset 3px 3px 0 rgba(0,0,0,.6),inset -2px -2px 0 rgba(255,255,255,.08)}
+.nav a,nav a{border:3px solid transparent;font-weight:700}
+.nav a.on,nav a.on{background:#4FA028!important;border-color:#000;color:#fff;box-shadow:inset 3px 3px 0 #8FE05A,inset -3px -3px 0 #2B6314!important}
+.top{border-bottom:4px solid #000!important;box-shadow:0 4px 0 #6C2BD9!important}
+.t th,.ledger th{border-bottom:3px solid #000!important}
+.pill{border:2px solid #000;font-weight:700}
+.drop{border:3px dashed #8F84A8!important}
+.step,.task,.ho{border-radius:0}
+.pcard{border-radius:0!important;border:3px solid #000;box-shadow:inset 4px 4px 0 rgba(255,255,255,.25),inset -4px -4px 0 rgba(0,0,0,.4),6px 6px 0 #000}
+#toast{bottom:6.4rem!important;border:3px solid #000!important}
+
+/* walking strip */
+#bstrip{position:fixed;left:0;right:0;bottom:0;height:92px;pointer-events:none;z-index:40;overflow:hidden}
+#bstrip .gnd{position:absolute;left:0;right:0;bottom:0;height:20px;
+  background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(0,0,0,.22) 14px 16px),linear-gradient(#6FCB34 0 6px,#3F8A1C 6px 8px,#8A5A32 8px 14px,#6B4424 14px 100%);border-top:2px solid #000}
+#bstrip .act{position:absolute;bottom:18px;width:46px;left:-8%;animation:bwalk 28s linear infinite backwards}
+#bstrip .act.watch{animation-delay:1.1s}
+#bstrip .spr{position:relative;animation:bface 28s steps(1,end) infinite backwards}
+#bstrip .act.watch .spr{animation-delay:1.1s}
+#bstrip svg{display:block;width:46px;shape-rendering:crispEdges;animation:bhop .5s steps(2,end) infinite alternate}
+#bstrip .act.watch svg{animation-duration:.4s}
+@keyframes bwalk{0%{left:-8%;animation-timing-function:steps(70,end)}49.5%{left:104%}50.5%{left:104%;animation-timing-function:steps(70,end)}99.5%{left:-8%}100%{left:-8%}}
+@keyframes bface{0%,49.9%{transform:scaleX(1)}50%,99.9%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
+@keyframes bhop{to{transform:translateY(-4px)}}
+#bstrip .bub,.dside .bub{position:absolute;left:50%;bottom:100%;margin-bottom:6px;transform:translateX(-50%);white-space:nowrap;font:700 .78rem var(--mono);font-style:normal;color:#111;background:#fff;border:3px solid #000;padding:.15rem .5rem;opacity:0}
+#bstrip .jest .bub{animation:bsay 14s steps(1,end) infinite 3s}
+#bstrip .watch .bub{animation:bsay 14s steps(1,end) infinite 9s}
+@keyframes bsay{0%{opacity:1}22%,100%{opacity:0}}
+#bstrip .jb{position:absolute;top:-14px;width:9px;height:9px;background:#8B3DFF;box-shadow:inset 2px 2px 0 #C9A8FF,inset -2px -2px 0 #4B1FA3;animation:bjug 1s steps(6,end) infinite}
+#bstrip .jb.a{left:6px}#bstrip .jb.b{left:30px;background:#5FD02A;box-shadow:inset 2px 2px 0 #C8FF9A,inset -2px -2px 0 #2D7A0A;animation-delay:-.5s}
+@keyframes bjug{0%{transform:translate(0,0)}25%{transform:translate(6px,-16px)}50%{transform:translate(12px,0)}75%{transform:translate(6px,-8px)}100%{transform:translate(0,0)}}
+#bstrip .lamp{animation:blamp 1.6s steps(2,end) infinite}
+@keyframes blamp{50%{opacity:.55}}
+
+/* the centre pop-up for every deduction */
+.dpop{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;background:rgba(8,5,14,.38);backdrop-filter:blur(6px);cursor:pointer;animation:dfade .2s steps(3,end)}
+.dpop.big{background:rgba(60,5,12,.45);box-shadow:inset 0 0 180px rgba(255,60,70,.55)}
+.dpop.out{opacity:0;transition:opacity .25s}
+.dcard{display:grid;grid-template-columns:110px 1fr 110px;gap:1rem;align-items:end;width:min(720px,94vw);padding:1.4rem 1rem 1rem;background:rgba(21,18,33,.8);border:4px solid #000;box-shadow:inset 4px 4px 0 var(--hi),inset -4px -4px 0 var(--lo),8px 8px 0 #000;animation:dpopin .35s steps(5,end)}
+.dpop.big .dcard{animation:dpopin .35s steps(5,end),dshake .5s steps(8,end) .35s}
+.dmid{text-align:center;align-self:center}
+.dnum{font:800 clamp(3.4rem,12vw,6.5rem)/1 var(--mono);color:#FFB347;text-shadow:5px 5px 0 #000,-2px -2px 0 #6C2BD9}
+.dpop.big .dnum{color:#FF5C6A}
+.dline{font-size:clamp(1.05rem,2.6vw,1.5rem);margin-top:.4rem;text-shadow:2px 2px 0 #000}
+.dside{position:relative}
+.dside svg{width:100%;display:block;shape-rendering:crispEdges;animation:bhop .5s steps(2,end) infinite alternate}
+.dside .bub{opacity:1;white-space:normal;width:150px;text-align:center;margin-bottom:8px}
+.dside:last-child .bub{transform:translateX(-70%)}.dside:first-child .bub{transform:translateX(-30%)}
+.dsmall{color:#D7CDEB;font-size:.85rem;text-shadow:2px 2px 0 #000}
+@keyframes dfade{from{opacity:0}to{opacity:1}}
+@keyframes dpopin{from{transform:scale(.4)}to{transform:none}}
+@keyframes dshake{0%,100%{transform:translate(0)}25%{transform:translate(-8px,4px)}50%{transform:translate(8px,-4px)}75%{transform:translate(-6px,2px)}}
+@media(max-width:640px){#bstrip .act,#bstrip svg{width:34px}#bstrip .bub{display:none}.dcard{grid-template-columns:1fr;text-align:center}.dside{display:none}body.has-strip{padding-bottom:78px}}
+@media(prefers-reduced-motion:reduce){#bstrip .act{animation:none!important;left:12%}#bstrip .act.watch{left:26%}#bstrip *,.dcard,.dside svg{animation:none!important}#bstrip .bub{display:none}}
+
+#bstrip .jest{pointer-events:auto;cursor:crosshair}
+#bstrip .jest.hit .bub{opacity:1;animation:none}
+#bstrip .jest.hit svg{animation:jhit .3s steps(3,end) 1}
+@keyframes jhit{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14px) rotate(-18deg)}100%{transform:translateY(0) rotate(0)}}
+#bstrip .ccount{position:absolute;right:8px;top:6px;font:700 .72rem var(--mono);background:#000;color:#8CFF3F;border:2px solid #8CFF3F;padding:.1rem .45rem;pointer-events:none}
+#bstrip .ccount[hidden]{display:none}

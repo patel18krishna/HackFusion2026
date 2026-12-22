@@ -1,0 +1,100 @@
+/* Blocky (voxel style) jester: intro and the "behind the curtain" pop-up. Shared by the student and organizer pages. */
+#jintro{position:fixed;inset:0;z-index:200;background:#07040C;overflow:hidden;color:#F2EEF9;transition:opacity .6s;font-family:Bahnschrift,"Segoe UI",system-ui,sans-serif}
+#jintro.out{opacity:0;pointer-events:none}
+#jintro .skip{position:absolute;right:1rem;top:1rem;z-index:5;font:inherit;color:#F2EEF9;background:#1C1830;border:1px solid #3A3158;padding:.4rem .8rem;cursor:pointer}
+#jintro .cam{position:absolute;inset:0;transform-origin:50% 60%;animation:camdrift 14s linear forwards}
+@keyframes camdrift{from{transform:scale(1)}to{transform:scale(1.12)}}
+#jintro.s2 .cam{animation:camroof 2.6s steps(26,end) forwards}
+@keyframes camroof{from{transform:scale(1.1) translateY(4%)}to{transform:scale(1.22) translateY(0)}}
+#jintro.s3 .cam{animation:none;transform:scale(1)}
+#jintro .sky{position:absolute;inset:0;background:linear-gradient(#0A0618,#1E0F3C 70%,#2A1550)}
+#jintro .moon{position:absolute;right:14%;top:12%;width:9vmin;height:9vmin;background:#EDE6FF;box-shadow:inset -1.2vmin -1.2vmin 0 #C9BEE8,0 0 5vmin rgba(237,230,255,.35)}
+#jintro .city{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
+#jintro .city .win.lit{animation:flick 3s steps(1) infinite}
+@keyframes flick{50%{opacity:.3}}
+#jintro .rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#jintro .rain i{position:absolute;top:-10%;width:2px;height:7vmin;background:linear-gradient(transparent,#8F84C0);animation:drop .7s linear infinite}
+@keyframes drop{to{transform:translate(-3vmin,115vh)}}
+#jintro .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#jintro.bolt .flash{animation:bolt 1.6s steps(1) .5s}
+@keyframes bolt{0%,100%{opacity:0}6%{opacity:.85}12%{opacity:0}20%{opacity:.5}28%{opacity:0}}
+#jintro .sc{position:absolute;inset:0;opacity:0;transition:opacity .35s steps(3,end)}
+#jintro.s2 .sc2,#jintro.s3 .sc3{opacity:1}
+#jintro .sil svg{shape-rendering:crispEdges;display:block;width:100%}
+#jintro .sil rect{fill:#05030A!important}
+#jintro .sil .lamp rect{fill:#FFD34D!important}
+#jintro .sil .lamp{filter:drop-shadow(0 0 1.4vmin #FFD34D);animation:blamp 1.4s steps(2,end) infinite}
+@keyframes blamp{50%{opacity:.6}}
+#jintro .roof{position:absolute;left:0;right:0;bottom:0;height:26%;background:#05030A;border-top:.6vmin solid #14102A}
+#jintro .sc2 .sil{position:absolute;right:20%;bottom:24%;width:22vmin;animation:cape 1.2s steps(2,end) infinite alternate}
+@keyframes cape{to{transform:translateY(-.5vmin)}}
+#jintro .street{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#18122A 0 .8vmin,#0A0714 .8vmin);border-top:.6vmin solid #000}
+.vstage{position:absolute;left:50%;bottom:12%;width:min(64vmin,86vw);aspect-ratio:5/4;transform:translateX(-50%)}
+.vstage .jester{position:absolute;left:50%;top:6%;width:44%;transform:translateX(-50%);shape-rendering:crispEdges;animation:vbob .8s steps(2) infinite alternate}
+@keyframes vbob{to{transform:translateX(-50%) translateY(-1.5%)}}
+#jintro .walker{position:absolute;bottom:-1%;width:26%;right:-34%;opacity:.95}
+#jintro.s3 .walker{animation:walkin 4.2s steps(30,end) forwards}
+@keyframes walkin{to{right:0%}}
+.vball{position:absolute;left:68.7%;top:55%;width:8%;aspect-ratio:1;margin:-4% 0 0 -4%}
+.vball.a{background:#8B3DFF;box-shadow:inset 6px 6px 0 #C9A8FF,inset -6px -6px 0 #4B1FA3,0 0 18px #8B3DFF}
+.vball.b{background:#5FD02A;box-shadow:inset 6px 6px 0 #C8FF9A,inset -6px -6px 0 #2D7A0A,0 0 18px #5FD02A;left:31.3%}
+#jintro.juggle .vball.a{animation:vx 1.6s infinite,vy 1.6s infinite}
+#jintro.juggle .vball.b{animation:vx 1.6s infinite -.4s,vy 1.6s infinite -.4s}
+@keyframes vx{0%{left:68.7%;animation-timing-function:steps(7,end)}25%{left:31.3%}50%{left:31.3%;animation-timing-function:steps(7,end)}75%{left:68.7%}100%{left:68.7%}}
+@keyframes vy{0%{top:55%;animation-timing-function:steps(7,end)}12.5%{top:12%;animation-timing-function:steps(7,end)}25%{top:55%}37.5%{top:58%}50%{top:55%;animation-timing-function:steps(7,end)}62.5%{top:12%;animation-timing-function:steps(7,end)}75%{top:55%}87.5%{top:58%}100%{top:55%}}
+#jintro.catch .vball{animation:none;transition:left .3s steps(4,end),top .3s steps(4,end)}
+#jintro.gather .vball{transition:left .5s steps(6,end),top .5s steps(6,end)}
+#jintro.merge .vball{transition:opacity .2s steps(2);opacity:0}
+.vmix{position:absolute;left:50%;top:52%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;display:none;grid-template:1fr 1fr/1fr 1fr;box-shadow:0 0 30px #8B3DFF}
+.vmix i:nth-child(odd){background:#8B3DFF}.vmix i:nth-child(even){background:#5FD02A}
+#jintro.merge .vmix{display:grid;animation:vspin .6s steps(4) infinite}
+#jintro.reveal .vmix{display:none}
+@keyframes vspin{to{transform:rotate(360deg)}}
+.vpart{position:absolute;left:50%;top:52%;width:3%;aspect-ratio:1;animation:vfly .9s steps(8,end) forwards}
+@keyframes vfly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+#jintro .bars i{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:4}
+#jintro .bars i:first-child{top:0;animation:barin .9s steps(9,end) both}
+#jintro .bars i:last-child{bottom:0;animation:barin2 .9s steps(9,end) both}
+@keyframes barin{from{transform:translateY(-100%)}}
+@keyframes barin2{from{transform:translateY(100%)}}
+#jintro .card{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:clamp(1rem,3vw,1.6rem);letter-spacing:.08em;z-index:3;opacity:0;text-shadow:3px 3px 0 #000}
+#jintro.s1 .c1{animation:cardfade 2.2s steps(11,end) both}
+#jintro.s2 .c2{animation:cardfade 2.4s steps(12,end) both}
+@keyframes cardfade{0%{opacity:0}25%,75%{opacity:1}100%{opacity:0}}
+#jintro.reveal .cam{opacity:.18;transition:opacity .8s}
+.vreveal{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 1rem;opacity:0;pointer-events:none;transition:opacity .8s .3s;z-index:3}
+#jintro.reveal .vreveal{opacity:1;pointer-events:auto}
+.vreveal .kick{color:#8CFF3F;margin:0 0 .4rem}
+.vreveal h1{font-size:clamp(2rem,7vw,3.6rem);margin:0;line-height:1.05;text-shadow:3px 3px 0 #6C2BD9,-2px 0 0 #8CFF3F}
+.vreveal .sub{max-width:44ch;margin:.8rem auto 1.2rem;color:#CFC4E3}
+.vreveal button{font:inherit;color:#fff;background:linear-gradient(135deg,#6C2BD9,#8B3DFF);border:1px solid #9D63FF;padding:.6rem 1.2rem;cursor:pointer;font-weight:600;box-shadow:0 0 18px rgba(108,43,217,.55)}
+/* behind the curtain pop-up */
+.jp{position:fixed;inset:0;z-index:150;background:rgba(5,3,10,.82);display:flex;align-items:center;justify-content:center;padding:1rem;font-family:Bahnschrift,"Segoe UI",system-ui,sans-serif;color:#F2EEF9}
+.jp-box{width:min(820px,100%);background:#151221;border:2px solid #6C2BD9;border-radius:4px;padding:1.2rem 1.3rem;box-shadow:0 0 40px rgba(108,43,217,.45)}
+.jp-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.jp-head h2{margin:0;font-size:1.25rem}
+.jp-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:4.4rem 0 1rem}
+.jp-track::before{content:"";position:absolute;left:10%;right:10%;top:64px;border-top:4px dotted #3A3158}
+.jp-st{position:relative;text-align:center;color:#8F84A8;font-size:.85rem}
+.jp-st svg{width:64px;height:64px;shape-rendering:crispEdges;opacity:.45;transition:opacity .3s}
+.jp-st.done svg,.jp-st.now svg{opacity:1}
+.jp-st.done{color:#8CFF3F}.jp-st.now{color:#F2EEF9;font-weight:700}
+.jp-st b{display:block}
+.jp-st .tick{display:none;position:absolute;right:calc(50% - 44px);top:0;width:16px;height:16px;background:#8CFF3F;box-shadow:inset 3px 3px 0 #D6FFB0,inset -3px -3px 0 #2D7A0A}
+.jp-st.done .tick{display:block}
+.jp-walker{position:absolute;top:-62px;left:10%;width:48px;margin-left:-24px;transition:left 1s steps(10,end);z-index:2}
+.jp-walker svg{width:100%;shape-rendering:crispEdges;animation:vbob .5s steps(2) infinite alternate}
+.jp-say{background:#0F0B1A;border:1px solid #3A3158;border-left:6px solid #8CFF3F;padding:.8rem 1rem;min-height:4.2rem;font-size:1.02rem}
+.jp-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0}
+.jp-chip{padding:.2rem .7rem;border:1px solid #3A3158;font-size:.85rem;color:#A99FC0}
+.jp-chip.run{border-color:#B28CFF;color:#F2EEF9}.jp-chip.done{border-color:#8CFF3F;color:#8CFF3F}.jp-chip.bad{border-color:#FF5C6A;color:#FF5C6A}
+.jp-act{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+.jp-act button{font:inherit;color:#F2EEF9;background:#1C1830;border:1px solid #3A3158;padding:.5rem 1rem;border-radius:4px;cursor:pointer}
+.jp-act button.primary{background:linear-gradient(135deg,#6C2BD9,#8B3DFF);border-color:#9D63FF;font-weight:600}
+.jp-act button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){.jp-track{grid-template-columns:repeat(5,1fr)}.jp-st svg{width:44px;height:44px}.jp-st{font-size:.7rem}.jp-track::before{top:44px}.jp-walker{width:36px;top:-44px;margin-left:-18px}}
+@media(prefers-reduced-motion:reduce){.vstage .jester,.jp-walker svg{animation:none}.jp-walker{transition:none}#jintro.juggle .vball{animation:none}}
+
+.gbox{margin-top:.7rem}.erun{display:block;width:100%;image-rendering:pixelated;border:3px solid #000;background:#120D1E;touch-action:manipulation;outline:none}.erun:focus-visible{border-color:#8CFF3F}
+
+.gpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:'. u .' 'l d r';gap:4px;max-width:180px;margin:.5rem auto 0}.gpad button{padding:.4rem;font-size:1rem}.gpad [data-d=u]{grid-area:u}.gpad [data-d=l]{grid-area:l}.gpad [data-d=d]{grid-area:d}.gpad [data-d=r]{grid-area:r}@media(hover:hover) and (pointer:fine){.gpad{display:none}}

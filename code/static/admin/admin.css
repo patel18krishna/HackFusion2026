@@ -1,0 +1,21 @@
+.top .clock{font-variant-numeric:tabular-nums;color:#fff}
+.top button.ghost{background:transparent;color:#fff;border-color:#4A5C6A}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:var(--r);opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;max-width:90vw}
+#toast.show{opacity:1}#toast.err{background:var(--bad)}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);padding:1rem;margin-bottom:1rem}
+.card h2{margin-top:0}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;gap:.3rem;align-items:center;padding:.05rem .45rem;border-radius:999px;background:#E5EAEE;font-size:.85rem;margin:.1rem}
+.chip button{padding:0 .3rem;font-size:.75rem}
+.ledger td input[type=text]{width:9rem}
+.ledger td input.n{width:3.5rem}
+.warn{color:var(--bad);font-weight:600}
+.big{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.pw{font-family:ui-monospace,Consolas,monospace}
+pre.rpt{white-space:pre-wrap;background:#F8FAFB;border:1px solid var(--line);padding:.8rem;max-height:30rem;overflow:auto}
+.qr{width:220px;height:220px;background:#fff;border:1px solid var(--line)}
+.login{max-width:22rem;margin:3rem auto}
+.login label{display:block;margin:.6rem 0}
+.login input,.login select{width:100%;box-sizing:border-box}
+input[type=password]{font:inherit;padding:.4rem .5rem;border:1px solid var(--line);border-radius:var(--r)}
